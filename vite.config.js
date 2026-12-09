@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import { resolve } from 'node:path'
 
-const page = (name) => resolve(process.cwd(), name)
+const page = (name) => resolve(import.meta.dirname, name)
 
 export default defineConfig({
   build: {

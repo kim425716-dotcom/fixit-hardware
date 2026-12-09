@@ -1,7 +1,22 @@
-# Blank website
+# Fixit Hardware, Plumbing & Irrigation Equipment
 
-A clean HTML, CSS and JavaScript starting point with Vite's live reload.
-No framework, accounts, database or external services are needed.
+Static multi-page website built with Vite, vanilla HTML, CSS, and JavaScript.
+
+## Pages
+
+- `index.html` — home page
+- `stock.html` — product categories, pipes, and fittings
+- `irrigation.html` — drip/sprinkler irrigation, dam liners, and shade nets
+- `services.html` — sizing, supply, delivery, and installation support
+- `about.html` — company overview and standards
+- `contact.html` — contact details and WhatsApp quote builder
+
+## Structure
+
+- `src/style.css` — design tokens, layout, components, and responsive styles
+- `src/main.js` — sticky header, mobile navigation, scroll reveals, and WhatsApp quote form
+- `public/images/` — static site images
+- `worker/index.js` — Cloudflare/Freebuff Sites `ASSETS` worker entrypoint
 
 ## Run locally
 
@@ -10,27 +25,11 @@ bun install
 bun run dev
 ```
 
-Open the URL printed by Vite. The server binds to `0.0.0.0` so it also works
-in a Freebuff Cloud preview.
-
-## Make it yours
-
-- `index.html` — page content, title and description.
-- `src/style.css` — styles, colors and typography.
-- `src/main.js` — browser behavior and the stylesheet import.
-- `public/` — create this folder for images and other static files.
-
-Replace the greeting with your website. Add a framework only if your project
-needs one.
-
-## Build and publish
+## Build and preview
 
 ```sh
 bun run build
 bun run preview
 ```
 
-The build produces `dist/`. When the user asks to publish on Freebuff Sites,
-use `sites_deploy` with `deploy.json`. Its tiny `worker/index.js` serves the
-built assets through the platform's `ASSETS` binding. No integrations or
-secrets are required. Other static hosts can serve `dist/` directly.
+The production build outputs to `dist/`.

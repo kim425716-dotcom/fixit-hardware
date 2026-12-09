@@ -4,3 +4,5 @@ dist/
 .env.*
 !.env.example
 /freebuff-sites-build/
+.cloud-attachments/
+*.zip
