@@ -33,3 +33,19 @@ bun run preview
 ```
 
 The production build outputs to `dist/`.
+
+## Deploy to a cPanel Subdomain
+
+All asset paths use `./` (`base: './'` in `vite.config.js`), and `public/.htaccess` is copied into `dist/.htaccess` automatically.
+
+1. Build the production bundle:
+   ```sh
+   npm run build
+   ```
+2. **Option A — cPanel File Manager (ZIP upload):**
+   - Upload `fixit-hardware-cpanel.zip` into your subdomain's Document Root (for example `/public_html/fixit` or `/fixit.yourdomain.com`) in cPanel File Manager and click **Extract**.
+   - Ensure **Show Hidden Files (dotfiles)** is enabled in File Manager Settings if you want to verify `.htaccess`.
+3. **Option B — Direct FTP upload:**
+   ```powershell
+   .\deploy-cpanel.ps1 -FtpHost "yourdomain.com" -RemoteDir "/public_html/fixit"
+   ```

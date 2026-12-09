@@ -2,12 +2,12 @@ import './style.css'
 
 const WHATSAPP_NUMBER = '254723679455'
 const ROUTE_ORDER = {
-  '/index.html': 0,
-  '/stock.html': 1,
-  '/irrigation.html': 2,
-  '/services.html': 3,
-  '/about.html': 4,
-  '/contact.html': 5,
+  'index.html': 0,
+  'stock.html': 1,
+  'irrigation.html': 2,
+  'services.html': 3,
+  'about.html': 4,
+  'contact.html': 5,
 }
 
 const pageCache = new Map()
@@ -20,8 +20,9 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function normalizeRoute(pathname) {
-  if (pathname === '/' || pathname === '/index.html') return '/index.html'
-  return pathname.endsWith('.html') ? pathname : `${pathname}.html`
+  if (pathname.endsWith('/')) return 'index.html'
+  const file = pathname.split('/').pop() || 'index.html'
+  return file.endsWith('.html') ? file : `${file}.html`
 }
 
 /** Sticky header shadow on scroll and accessible mobile menu toggle. */
@@ -154,7 +155,7 @@ function getInternalPageUrl(link) {
 
   const url = new URL(link.href, window.location.href)
   if (url.origin !== window.location.origin) return null
-  if (url.pathname !== '/' && !url.pathname.endsWith('.html')) return null
+  if (!url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) return null
   return url
 }
 
